@@ -1,1 +1,67 @@
-placeholder
+-- Group 1: copies only the rbxassetid animations of these keys from every "Config"
+-- under ReplicatedStorage.Assets.Killers and ReplicatedStorage.Assets.Skins.Killers.
+-- Requires: decompile, setclipboard
+
+local NAMES = { "Slash", "ForsakenSlash", "Fire", "Dash", "Bite", "EnragedSlash", "Swing", "Attack", "Stab", "SwingSound", "Hit", "SlashWindup" }
+
+local wanted = {}
+for _, n in ipairs(NAMES) do wanted[n] = true end
+
+local RS = game:GetService("ReplicatedStorage")
+local roots = {}
+local assets = RS:FindFirstChild("Assets")
+if assets then
+    table.insert(roots, assets:FindFirstChild("Killers"))
+    local skins = assets:FindFirstChild("Skins")
+    if skins then table.insert(roots, skins:FindFirstChild("Killers")) end
+end
+
+local function extract(src)
+    local found, order = {}, {}
+    local function put(key, id)
+        if not found[key] then found[key] = id; table.insert(order, key) end
+    end
+    -- Key = "rbxassetid://123"  /  ["Key"] = "rbxassetid://123"
+    for key, id in src:gmatch("([%w_]+)[\"']?%]?%s*=%s*[\"'](rbxassetid://%d+)[\"']") do
+        if wanted[key] then put(key, id) end
+    end
+    -- Key = { ... "rbxassetid://123" ... }
+    for key, body in src:gmatch("([%w_]+)[\"']?%]?%s*=%s*{([^}]*)}") do
+        if wanted[key] then
+            local id = body:match("(rbxassetid://%d+)")
+            if id then put(key, id) end
+        end
+    end
+    return found, order
+end
+
+local out, count = {}, 0
+for _, root in ipairs(roots) do
+    for _, inst in ipairs(root:GetDescendants()) do
+        if inst.Name == "Config" and (inst:IsA("ModuleScript") or inst:IsA("LocalScript") or inst:IsA("Script")) then
+            local ok, src = pcall(decompile, inst)
+            if ok and type(src) == "string" then
+                local found, order = extract(src)
+                if #order > 0 then
+                    local parentName = inst.Parent and inst.Parent.Name or "nil"
+                    local path = inst:GetFullName()
+                    local lines = { "-- PARENT: " .. parentName, "-- PATH: " .. path }
+                    for _, key in ipairs(order) do
+                        table.insert(lines, key .. " = " .. found[key])
+                    end
+                    print(parentName .. " | " .. path)
+                    table.insert(out, table.concat(lines, "\n") .. "\n")
+                    count += 1
+                end
+            end
+        end
+    end
+end
+
+if count == 0 then
+    warn("[anim_ids_group1] Nothing found.")
+else
+    setclipboard(table.concat(out, "\n"))
+    print(string.format("[anim_ids_group1] Copied animation IDs from %d Config(s) to clipboard.", count))
+end
+
