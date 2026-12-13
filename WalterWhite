@@ -2,7 +2,7 @@
 -- under ReplicatedStorage.Assets.Killers and ReplicatedStorage.Assets.Skins.Killers.
 -- Requires: decompile, setclipboard
 
-local NAMES = { "Slash", "ForsakenSlash", "Fire", "Dash", "Bite", "EnragedSlash", "Swing", "Attack", "Stab", "SwingSound", "Hit", "SlashWindup" }
+local NAMES = { "Slash", "ForsakenSlash", "Fire", "Dash", "Bite", "EnragedSlash", "Swing", "Attack", "Stab", "SwingSound", "Hit", "FlashStepSlashed", "SlashWindup" }
 
 local wanted = {}
 for _, n in ipairs(NAMES) do wanted[n] = true end
