@@ -6,7 +6,7 @@ local NAMES = {
     "WalkspeedOverrideStart", "WalkspeedOverrideLoop", "Behead", "EnragedBehead",
     "GashingWoundStart", "GashingWoundSwing", "VoidRushStart", "VoidRushLoop",
     "UppercutAir", "DemonicPursuitLunge", "DemonicPursuitStart", "DemonicPursuitLoop", "Swipe1", "Swipe2", "Swipe3", "FlashStepCharge", 
- "SliceSkyLeap", "SliceSkyWindup"   "EntanglementActivate", "MassInfection", "GrabWindup", "SlashAir", "Uppercut",
+ "SliceSkyLeap", "SliceSkyWindup",   "EntanglementActivate", "MassInfection", "GrabWindup", "SlashAir", "Uppercut",
 }
 
 local wanted = {}
