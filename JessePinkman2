@@ -1,7 +1,3 @@
--- Group 2: copies only the rbxassetid animations of these keys from every "Config"
--- under ReplicatedStorage.Assets.Killers and ReplicatedStorage.Assets.Skins.Killers.
--- Requires: decompile, setclipboard
-
 local NAMES = {
     "WalkspeedOverrideStart", "WalkspeedOverrideLoop", "Behead", "EnragedBehead",
     "GashingWoundStart", "GashingWoundSwing", "VoidRushStart", "VoidRushLoop",
@@ -48,7 +44,7 @@ for _, root in ipairs(roots) do
                 if #order > 0 then
                     local parentName = inst.Parent and inst.Parent.Name or "nil"
                     local path = inst:GetFullName()
-                    local lines = { "-- PARENT: " .. parentName, "-- PATH: " .. path }
+                    local lines = { "-- parent: " .. parentName, "-- path: " .. path }
                     for _, key in ipairs(order) do
                         table.insert(lines, key .. " = " .. found[key])
                     end
