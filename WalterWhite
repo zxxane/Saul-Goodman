@@ -1,4 +1,4 @@
-local NAMES = { "Slash", "ForsakenSlash", "Fire", "Dash", "Bite", "EnragedSlash", "Swing", "Attack", "Stab", "SwingSound", "Hit", "FlashStepSlashed", "SlashWindup", "Swipe1", "Swipe2", "Swipe3" }
+local NAMES = { "Slash", "ForsakenSlash", "Fire", "Dash", "Bite", "EnragedSlash", "Swing", "Attack", "Stab", "SwingSound", "Hit", "FlashStepSlashed", "SlashWindup", "Swipe1", "Swipe2", "Swipe3", "SwingSounds", "HitSounds" }
 
 local wanted = {}
 for _, n in ipairs(NAMES) do wanted[n] = true end
